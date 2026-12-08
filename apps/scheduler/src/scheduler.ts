@@ -8,7 +8,8 @@ import { aiEnabled, createLogger, env } from "@rci/shared";
 
 const log = createLogger("scheduler");
 const TICK_MS = 60_000;
-const COMMENT_REFRESH_MINUTES = 30;
+/** Monid's free Reddit tier allows 200 calls/day, so threads are refreshed far less often there. */
+const COMMENT_REFRESH_MINUTES = env().REDDIT_PROVIDER === "monid" ? 240 : 30;
 const COMMENT_REFRESH_WINDOW_DAYS = 3;
 
 async function withLock(name: string, ttlSec: number, fn: () => Promise<void>) {

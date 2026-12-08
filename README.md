@@ -32,6 +32,17 @@ Full Docker stack: `docker compose --profile app up -d --build`.
 
 Cost: $0.0015 per read call. One collection run makes about (keywords × (1 + subreddits) × `REDDIT_MAX_SEARCH_PAGES`) search calls, plus one comment call per relevant post. Comment threads of recent relevant posts are re-fetched every 30 minutes. Raise `COLLECTION_INTERVAL_MINUTES` to spend less.
 
+## Using Monid for Reddit (free tier)
+
+Set `REDDIT_PROVIDER=monid` and `MONID_API_KEY=monid_live_...` in `.env`, then restart `pnpm dev`. Collection then uses Monid's free Reddit endpoints (search, subreddit posts, comments).
+
+- It costs $0, but calls are limited to 50 an hour and 200 a day per Monid workspace. That limit is shared with the Monid tab's free YouTube, X and Reddit fetches. When it runs out, jobs are deferred, not failed.
+- Search only covers the last month, 10 posts per call, with no paging. Subreddit listings return 25 posts without body text. Comments return up to 50 per post.
+- There is no community discovery and no ads search. The Ads tab needs `REDDIT_PROVIDER=redditapis`.
+- To stay under the limit, use `COLLECTION_INTERVAL_MINUTES=120` or more. Comment threads are refreshed every 4 hours, instead of every 30 minutes.
+
+The **Monid** tab on each company also fetches Trustpilot reviews, YouTube, X, Reddit and Amazon results through Monid, whatever `REDDIT_PROVIDER` is set to.
+
 ## Connecting a RapidAPI Reddit key
 
 RapidAPI has many different "Reddit" APIs, and each one has its own paths and parameters. All provider-specific details live in **one file**: [packages/reddit-provider/src/adapters/rapidapi.endpoints.ts](packages/reddit-provider/src/adapters/rapidapi.endpoints.ts).

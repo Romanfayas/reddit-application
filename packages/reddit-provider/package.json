@@ -8,6 +8,7 @@
   "scripts": {
     "probe": "tsx src/scripts/probe.ts",
     "check": "tsx src/scripts/check.ts",
+    "monid:probe": "tsx src/scripts/monid-probe.ts",
     "typecheck": "tsc -p .",
     "test": "tsx --test src/*.test.ts"
   },

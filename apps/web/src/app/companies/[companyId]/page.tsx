@@ -12,11 +12,12 @@ import { CollectingLoader } from "@/components/Loader";
 import { DEFAULT_FILTERS, FeedbackTab, type FeedbackFilters } from "@/components/company/FeedbackTab";
 import { ContributorsTab } from "@/components/company/ContributorsTab";
 import { AdsTab } from "@/components/company/AdsTab";
+import { MonidTab } from "@/components/company/MonidTab";
 import { SubredditsTab } from "@/components/company/SubredditsTab";
 import { FeaturesTab } from "@/components/company/FeaturesTab";
 import { CollectionTab } from "@/components/company/CollectionTab";
 
-const TABS = ["overview", "features", "feedback", "contributors", "subreddits", "ads", "collection"] as const;
+const TABS = ["overview", "features", "feedback", "contributors", "subreddits", "ads", "monid", "collection"] as const;
 type Tab = (typeof TABS)[number];
 /** Days of history; 0 = all time (Reddit launched in 2005). */
 const RANGES = [{ days: 7, label: "7d" }, { days: 30, label: "30d" }, { days: 90, label: "90d" }, { days: 365, label: "1y" }, { days: 0, label: "All" }] as const;
@@ -164,6 +165,7 @@ export default function CompanyPage({ params }: { params: Promise<{ companyId: s
       {tab === "subreddits" && <SubredditsTab companyId={companyId} range={range} tick={tick} aiOn={aiOn}
         onOpen={(subreddit) => { setFilters({ ...DEFAULT_FILTERS, subreddit }); setTab("feedback"); }} />}
       {tab === "ads" && <AdsTab companyId={companyId} companyName={c?.company_name ?? ""} canEdit={canEdit} />}
+      {tab === "monid" && <MonidTab companyId={companyId} companyName={c?.company_name ?? ""} canEdit={canEdit} />}
       {tab === "collection" && <CollectionTab companyId={companyId} status={s} tick={tick} canEdit={canEdit} />}
     </main>
   );

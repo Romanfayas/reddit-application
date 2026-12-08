@@ -16,8 +16,11 @@ const schema = z.object({
   REDIS_URL: z.string().default("redis://localhost:6380"),
   JWT_ACCESS_SECRET: z.string().min(16, "JWT_ACCESS_SECRET must be at least 16 chars"),
   JWT_ACCESS_TTL: z.string().default("7d"),
-  REDDIT_PROVIDER: z.enum(["mock", "rapidapi", "redditapis"]).default("mock"),
+  REDDIT_PROVIDER: z.enum(["mock", "rapidapi", "redditapis", "monid"]).default("mock"),
   REDDITAPIS_API_KEY: z.string().optional(),
+  /** monid.ai key (monid_live_...): Trustpilot, YouTube, X and Amazon data for the Monid tab. */
+  MONID_API_KEY: z.string().optional(),
+  MONID_BASE_URL: z.string().url().default("https://api.monid.ai"),
   REDDITAPIS_BASE_URL: z.string().url().default("https://api.redditapis.com"),
   REDDIT_RAPIDAPI_KEY: z.string().optional(),
   REDDIT_RAPIDAPI_HOST: z.string().optional(),

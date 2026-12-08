@@ -15,6 +15,7 @@ import { feedbackRouter } from "./modules/feedback.routes.js";
 import { analyticsRouter } from "./modules/analytics.routes.js";
 import { featuresRouter } from "./modules/features.routes.js";
 import { adsRouter } from "./modules/ads.routes.js";
+import { monidRouter } from "./modules/monid.routes.js";
 
 export function createApp() {
   const log = createLogger("api");
@@ -43,6 +44,7 @@ export function createApp() {
   api.use(analyticsRouter);
   api.use(featuresRouter);
   api.use(adsRouter);
+  api.use(monidRouter);
   api.use(() => { throw notFound("Route"); });
 
   app.use("/api/v1", api);

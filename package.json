@@ -13,6 +13,7 @@
     "dev:web": "pnpm --filter @rci/web dev",
     "provider:probe": "pnpm --filter @rci/reddit-provider probe",
     "provider:check": "pnpm --filter @rci/reddit-provider check",
+    "monid:probe": "pnpm --filter @rci/reddit-provider monid:probe",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "ai:now": "pnpm --filter @rci/workers ai:now",

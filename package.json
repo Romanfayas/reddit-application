@@ -1,0 +1,21 @@
+{
+  "name": "reddit-company-intelligence",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "scripts": {
+    "db:up": "docker compose up -d postgres redis",
+    "db:migrate": "pnpm --filter @rci/database migrate",
+    "db:purge-mock": "pnpm --filter @rci/database purge-mock",
+    "dev": "pnpm --parallel --filter \"./apps/*\" dev",
+    "dev:api": "pnpm --filter @rci/api dev",
+    "dev:workers": "pnpm --filter @rci/workers dev",
+    "dev:scheduler": "pnpm --filter @rci/scheduler dev",
+    "dev:web": "pnpm --filter @rci/web dev",
+    "provider:probe": "pnpm --filter @rci/reddit-provider probe",
+    "provider:check": "pnpm --filter @rci/reddit-provider check",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "ai:now": "pnpm --filter @rci/workers ai:now",
+    "importance:refresh": "pnpm --filter @rci/workers importance:refresh"
+  }
+}

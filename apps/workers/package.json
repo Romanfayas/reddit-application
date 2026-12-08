@@ -1,0 +1,29 @@
+{
+  "name": "@rci/workers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/worker.ts",
+    "start": "tsx src/worker.ts",
+    "typecheck": "tsc -p .",
+    "refilter": "tsx src/scripts/refilter.ts",
+    "importance:refresh": "tsx src/scripts/importance.ts",
+    "ai:now": "tsx src/scripts/analyze-now.ts",
+    "collect:now": "tsx src/scripts/collect-now.ts"
+  },
+  "dependencies": {
+    "@rci/ai": "workspace:*",
+    "@rci/core": "workspace:*",
+    "@rci/database": "workspace:*",
+    "@rci/reddit-provider": "workspace:*",
+    "@rci/shared": "workspace:*",
+    "bullmq": "^5.34.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

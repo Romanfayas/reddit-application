@@ -1,0 +1,15 @@
+{
+  "name": "@rci/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "migrate": "tsx src/migrate.ts",
+    "purge-mock": "tsx src/purge-mock.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": { "@rci/shared": "workspace:*", "pg": "^8.13.1" },
+  "devDependencies": { "@types/node": "^22.10.0", "@types/pg": "^8.11.10", "tsx": "^4.19.2", "typescript": "^5.7.2" }
+}

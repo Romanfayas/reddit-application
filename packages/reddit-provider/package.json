@@ -1,0 +1,16 @@
+{
+  "name": "@rci/reddit-provider",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "probe": "tsx src/scripts/probe.ts",
+    "check": "tsx src/scripts/check.ts",
+    "typecheck": "tsc -p .",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "dependencies": { "@rci/shared": "workspace:*" },
+  "devDependencies": { "@types/node": "^22.10.0", "tsx": "^4.19.2", "typescript": "^5.7.2" }
+}
